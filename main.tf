@@ -131,9 +131,9 @@ resource "azurerm_storage_account" "main" {
   enable_https_traffic_only       = true
   allow_nested_items_to_be_public = false
 
-  # Network rules
+  # Network rules - Allow by default initially, then can be restricted manually
   network_rules {
-    default_action             = "Deny"
+    default_action             = "Allow"
     virtual_network_subnet_ids = [azurerm_subnet.data.id]
     bypass                     = ["AzureServices"]
   }
